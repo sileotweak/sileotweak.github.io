@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أجهزة آبل من A12 إلى A20 Pro</title>
+<meta name="claude:search" content="جدولان بالعربية لأجهزة iPhone وiPad من معالج A12 حتى A20 Pro مع معالج كل جهاز وآخر تحديث نظام حصل عليه. تصميم بثلاثة أعمدة ملونة على شكل بطاقات.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f9fbfb;--slab:#e2e2e2;--ink:#1d2b33;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11161a;--slab:#1c2328;--ink:#eef3f5;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#11161a;--slab:#1c2328;--ink:#eef3f5;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Poppins,Tajawal,sans-serif;padding:20px 10px;overflow-x:hidden}
+main{max-width:900px;margin:auto}
+h1{text-align:center;font-size:clamp(20px,5vw,30px);font-weight:800}
+.sub{text-align:center;font-size:13px;opacity:.7;margin-top:4px}
+h2{margin:30px 0 14px;text-align:center;font-size:22px}
+.tbl{display:grid;grid-template-columns:1.25fr .8fr 1fr 1fr;gap:clamp(4px,1.8vw,24px)}
+.col{--c:#0f7a80;--p:#3cc0c3;filter:drop-shadow(0 10px 8px rgba(0,0,0,.18))}
+.col:nth-child(2){--c:#0a446c;--p:#0a7ab8}
+.col:nth-child(3){--c:#80303a;--p:#ae4d59}
+.col:nth-child(4){--c:#4b3a78;--p:#7a64b5}
+h3{margin:22px 0 10px;text-align:center;font-size:16px}
+.top{height:28px;background:var(--c);border-radius:0 28px 0 0;position:relative}
+.top::before,.tab::before{content:""}
+.top{border-bottom-left-radius:18px}
+.tab{height:46px;background:linear-gradient(var(--c),var(--c));position:relative}
+.tab b{position:absolute;inset:0 auto 0 0;width:88%;background:var(--bg);border-radius:0 23px 23px 0;display:flex;align-items:center;justify-content:center;color:var(--c);font-size:clamp(10px,2.8vw,17px);text-align:center;direction:rtl}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tab b{color:var(--p)}}
+:root[data-theme=dark] .tab b{color:var(--p)}
+.body{background:var(--c);color:#fff;border-radius:22px 0 0 0;padding-top:12px}
+.c{height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 4px;font-size:clamp(10px,2.3vw,15px);line-height:1.25;border-bottom:1px solid rgba(255,255,255,.14);direction:ltr}
+.c small{font-size:.8em;opacity:.7}
+.foot{background:var(--c);color:#fff;text-align:center;padding:14px 6px 22px;border-radius:0 0 0 34px;-webkit-mask:radial-gradient(circle 20px at 100% 100%,#0000 19px,#000 20px);mask:radial-gradient(circle 20px at 100% 100%,#0000 19px,#000 20px)}
+.foot strong{display:block;font-size:clamp(20px,6vw,38px)}
+.foot span{display:block;background:var(--p);border-radius:30px;padding:6px 2px;font-size:clamp(10px,2.8vw,15px);font-weight:700}
+.note{font-size:13px;line-height:1.8;margin-top:24px;background:var(--slab);border-radius:0 26px 0 26px;padding:14px 18px}
+</style>
+</head>
+<body>
+<main>
+<h1>أجهزة آبل من A12 حتى A20 Pro</h1>
+<p class="sub">آخر التحديثات حتى 30 كانون الأول 2026</p>
+<h2>جدول iPhone</h2><div class="tbl" id="ph"></div>
+<h2>جدول iPad (شرائح A)</h2><div class="tbl" id="pa"></div>
+<h2>جدول iPad (شرائح M)</h2><div class="tbl" id="pm"></div>
+
+</main>
+<script>
+const V={a:'iOS 18.7.13',n:'iOS 27.3.1',o:'iPadOS 26.7.5',p:'iPadOS 27.3.1'};
+function t(id,src){
+ const rows=[];
+ src.forEach(([chip,v,list])=>list.split('|').forEach(d=>rows.push([d,chip,V[v]])));
+ const groups=[['A12 – A13','حتى 27.2.1',['A12','A12X','A12Z','A13']],['A14 – A18','حتى 27.0.1',['A14','A15','A16','A17 Pro','A18','A18 Pro']],['A19','غير مؤكد',['A19','A19 Pro']],['A20','مستبعد',['A20 Pro']],['شرائح M','حتى 27.0.1',['M1','M2','M3','M4','M5']]];
+ const el=document.getElementById(id);el.className='';
+ const old=rows.filter(r=>r[2].includes(' 18.')).map(r=>[...r,r[2]]);
+ el.innerHTML=(old.length?`<h3>أجهزة توقفت عند iOS 18</h3><div class="tbl">${table(old,'',old[0][2])}</div>`:'')+groups.map(([name,status,chips])=>{
+  const g=rows.filter(r=>chips.includes(r[1])&&!r[2].includes(' 18.')).map(r=>[...r,status]);
+  if(!g.length)return'';
+  return `<h3>${name}: ${status}</h3><div class="tbl">${table(g,name,status)}</div>`;
+ }).join('');
+}
+function table(rows,name,status){
+ const heads=['الجهاز','المعالج','آخر تحديث','الجلبريك'];
+ const foot=[[rows.length,'الأجهزة'],[[...new Set(rows.map(r=>r[1]))].length,'المعالجات'],['2026','التحديث'],[rows.length,status]];
+ return heads.map((h,i)=>`<div class="col"><div class="top"></div><div class="tab"><b>${h}</b></div><div class="body">${rows.map(r=>`<div class="c"${i==3?' dir="rtl" style="direction:rtl"':''}>${r[i]}</div>`).join('')}</div><div class="foot"><strong>${foot[i][0]}</strong><span>${foot[i][1]}</span></div></div>`).join('');
+}
+t('ph',[
+['A12','a','iPhone XR|iPhone XS|iPhone XS Max'],
+['A13','n','iPhone 11|iPhone 11 Pro|iPhone 11 Pro Max|iPhone SE (2nd)'],
+['A14','n','iPhone 12 mini|iPhone 12|iPhone 12 Pro|iPhone 12 Pro Max'],
+['A15','n','iPhone 13 mini|iPhone 13|iPhone 13 Pro|iPhone 13 Pro Max|iPhone SE (3rd)|iPhone 14|iPhone 14 Plus'],
+['A16','n','iPhone 14 Pro|iPhone 14 Pro Max|iPhone 15|iPhone 15 Plus'],
+['A17 Pro','n','iPhone 15 Pro|iPhone 15 Pro Max'],
+['A18','n','iPhone 16|iPhone 16 Plus|iPhone 16e'],
+['A18 Pro','n','iPhone 16 Pro|iPhone 16 Pro Max'],
+['A19','n','iPhone 17|iPhone 17e'],
+['A19 Pro','n','iPhone Air|iPhone 17 Pro|iPhone 17 Pro Max'],
+['A20 Pro','n','iPhone 18 Pro|iPhone 18 Pro Max|iPhone Duo']]);
+t('pa',[
+['A12','o','iPad mini 5|iPad Air 3|iPad 8'],
+['A12X','o','iPad Pro 11″ (1st)|iPad Pro 12.9″ (3rd)'],
+['A12Z','p','iPad Pro 11″ (2nd)|iPad Pro 12.9″ (4th)'],
+['A13','p','iPad 9'],
+['A14','p','iPad Air 4|iPad 10'],
+['A15','p','iPad mini 6'],
+['A16','p','iPad (A16)'],
+['A17 Pro','p','iPad mini (A17 Pro)'],
+['A20 Pro','p','iPad mini (A20 Pro)']]);
+t('pm',[
+['M1','p','iPad Pro 11″ (3rd)|iPad Pro 12.9″ (5th)|iPad Air 5'],
+['M2','p','iPad Pro 11″ (4th)|iPad Pro 12.9″ (6th)|iPad Air 11″ (M2)|iPad Air 13″ (M2)'],
+['M3','p','iPad Air 11″ (M3)|iPad Air 13″ (M3)'],
+['M4','p','iPad Pro 11″ (M4)|iPad Pro 13″ (M4)|iPad Air 11″ (M4)|iPad Air 13″ (M4)'],
+['M5','p','iPad Pro 11″ (M5)|iPad Pro 13″ (M5)']]);
+</script>
+</body>
+</html>
