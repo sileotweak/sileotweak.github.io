@@ -1,226 +1,331 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أجهزة آبل من A12 إلى A20 Pro</title>
-<meta name="claude:search" content="حالة الجلبريك لأجهزة آبل.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f9fbfb;
-  --slab:#e2e2e2;
-  --ink:#1d2b33;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px)
-}
-@media (prefers-color-scheme:dark)
-{
-  :root:not([data-theme=light])
-  {
-  --bg:#11161a;
-  --slab:#1c2328;
-  --ink:#eef3f5;
-  color-scheme:dark
-}}
-:root[data-theme=dark]
-{--bg:#11161a;
-  --slab:#1c2328;
-  --ink:#eef3f5;
-  color-scheme:dark
-}
-*{
-  box-sizing:border-box;
-  margin:0;padding:0
-}
-body{
-  background:var(--bg);
-  color:var(--ink);
-   font-family: "Rubik", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: <weight>;
-  font-style: normal;
-  padding:20px 10px;
-  overflow-x:hidden
-}
-main{
-  max-width:900px;
-  margin:auto
-}
-h1{
-  text-align:center;
-  font-size:clamp(20px,5vw,30px);
-  font-weight:800
-}
-.sub{
-  text-align:center;
-  font-size:13px;
-  opacity:.7;
-  margin-top:4px
-}
-h2{
-  margin:30px 0 14px;
-  text-align:center;
-  font-size:22px
-}
-.tbl{
-  display:grid;
-  grid-template-columns:1.25fr .8fr 1fr 1fr;
-  gap:clamp(4px,1.8vw,24px)
-}
-.col{
-  --c:#0f7a80;
-  --p:#3cc0c3;
-  filter:drop-shadow(0 10px 8px rgba(0,0,0,.18))
-}
-.col:nth-child(2){
-  --c:#0a446c;
-  --p:#0a7ab8
-}
-.col:nth-child(3){
-  --c:#80303a;
-  --p:#ae4d59
-}
-.col:nth-child(4){
-  --c:#4b3a78;
-  --p:#7a64b5
-}
-h3{
-  margin:22px 0 10px;
-  text-align:center;
-  font-size:16px
-}
-.top{
-  height:28px;
-  background:var(--c);
-  border-radius:0 28px 0 0;
-  position:relative
-}
-.top::before,.tab::before{content:""}
-.top{border-bottom-left-radius:18px}
-.tab{
-  height:46px;
-  background:linear-gradient(var(--c),var(--c));
-  position:relative
-}
-.tab b{
-  position:absolute;
-  inset:0 auto 0 0;
-  width:88%;
-  background:var(--bg);
-  border-radius:0 23px 23px 0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:var(--c);
-  font-size:clamp(10px,2.8vw,17px);
-  text-align:center;direction:rtl
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tab b{color:var(--p)}}
-:root[data-theme=dark] .tab b{color:var(--p)}
-.body{
-  background:var(--c);
-  color:#fff;
-  border-radius:22px 0 0 0;
-  padding-top:12px
-}
-.c{
-  height:50px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:0 4px;
-  font-size:clamp(10px,2.3vw,15px);
-  line-height:1.25;
-  border-bottom:1px solid rgba(255,255,255,.14);
-  direction:ltr
-}
-.c small{
-  font-size:.8em;
-  opacity:.7
-}
-.foot{
-  background:var(--c);
-  color:#fff;
-  text-align:center;
-  padding:14px 6px 22px;
-  border-radius:0 0 0 34px;
-  -webkit-mask:radial-gradient(circle 20px at 100% 100%,#0000 19px,#000 20px);
-  mask:radial-gradient(circle 20px at 100% 100%,#0000 19px,#000 20px)}
-.foot strong{
-  display:block;
-  font-size:clamp(20px,6vw,38px)
-}
-.foot span{
-  display:block;
-  background:var(--p);
-  border-radius:30px;
-  padding:6px 2px;
-  font-size:clamp(10px,2.8vw,15px);
-  font-weight:700
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>أجهزة آبل من A12 إلى A20 Pro</title>
+  <meta name="claude:search" content="حالة الجلبريك لأجهزة آبل.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========== 1. الألوان والثيم ========== */
+    :root {
+      --bg: #f9fbfb;
+      --slab: #e2e2e2;
+      --ink: #1d2b33;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme=light]) {
+        --bg: #11161a;
+        --slab: #1c2328;
+        --ink: #eef3f5;
+        color-scheme: dark;
+      }
+      :root:not([data-theme=light]) .tab b { color: var(--p); }
+    }
+    :root[data-theme=dark] {
+      --bg: #11161a;
+      --slab: #1c2328;
+      --ink: #eef3f5;
+      color-scheme: dark;
+    }
+    :root[data-theme=dark] .tab b { color: var(--p); }
+
+    /* ========== 2. الأساسيات ========== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Rubik", sans-serif;
+      font-optical-sizing: auto;
+      font-style: normal;
+      padding: 20px 10px;
+      overflow-x: hidden;
+    }
+    main {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    /* ========== 3. العناوين ========== */
+    h1 {
+      text-align: center;
+      font-size: clamp(20px, 5vw, 30px);
+      font-weight: 800;
+    }
+    h2 {
+      margin: 30px 0 14px;
+      text-align: center;
+      font-size: 22px;
+    }
+    h3 {
+      margin: 22px 0 10px;
+      text-align: center;
+      font-size: 16px;
+    }
+    .sub {
+      margin-top: 4px;
+      text-align: center;
+      font-size: 13px;
+      opacity: .7;
+    }
+
+    /* ========== 4. الجدول والأعمدة ========== */
+    .tbl {
+      display: grid;
+      grid-template-columns: 1.25fr .8fr 1fr 1fr;
+      gap: clamp(4px, 1.8vw, 24px);
+    }
+    .col {
+      --c: #0f7a80;
+      --p: #3cc0c3;
+      filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .18));
+    }
+    .col:nth-child(2) { --c: #0a446c; --p: #0a7ab8; }
+    .col:nth-child(3) { --c: #80303a; --p: #ae4d59; }
+    .col:nth-child(4) { --c: #4b3a78; --p: #7a64b5; }
+
+    /* رأس العمود */
+    .top {
+      position: relative;
+      height: 28px;
+      background: var(--c);
+      border-radius: 0 28px 0 18px;
+    }
+    .tab {
+      position: relative;
+      height: 46px;
+      background: var(--c);
+    }
+    .tab b {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 88%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      border-radius: 0 23px 23px 0;
+      color: var(--c);
+      font-size: clamp(10px, 2.8vw, 17px);
+      text-align: center;
+      direction: rtl;
+    }
+
+    /* خلايا العمود */
+    .body {
+      padding-top: 12px;
+      background: var(--c);
+      border-radius: 22px 0 0 0;
+      color: #fff;
+    }
+    .c {
+      height: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, .14);
+      font-size: clamp(10px, 2.3vw, 15px);
+      line-height: 1.25;
+      text-align: center;
+      direction: ltr;
+    }
+
+    /* ذيل العمود */
+    .foot {
+      padding: 14px 6px 22px;
+      background: var(--c);
+      border-radius: 0 0 0 34px;
+      color: #fff;
+      text-align: center;
+      -webkit-mask: radial-gradient(circle 20px at 100% 100%, #0000 19px, #000 20px);
+      mask: radial-gradient(circle 20px at 100% 100%, #0000 19px, #000 20px);
+    }
+    .foot strong {
+      display: block;
+      font-size: clamp(20px, 6vw, 38px);
+    }
+    .foot span {
+      display: block;
+      padding: 6px 2px;
+      background: var(--p);
+      border-radius: 30px;
+      font-size: clamp(10px, 2.8vw, 15px);
+      font-weight: 700;
+    }
+
+    /* ========== 5. عداد الزوار ========== */
+    .visitors {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 13px;
+      opacity: .7;
+    }
+  </style>
 </head>
 <body>
-<main>
-<h1>قائمة تضم آخر تحديثات الجلبريك</h1>
-<p class="sub">آخر التحديثات حتى 30 كانون الأول 2026</p>
-<h2>جدول iPhone</h2><div class="tbl" id="ph"></div>
-<h2>جدول iPad (شرائح A)</h2><div class="tbl" id="pa"></div>
-<h2>جدول iPad (شرائح M)</h2><div class="tbl" id="pm"></div>
+  <main>
+    <h1>قائمة تضم آخر تحديثات الجلبريك</h1>
+    <p class="sub">آخر التحديثات حتى 30 كانون الأول 2026</p>
 
-</main>
-<script>
-const V={n:'iOS 27.3.1',o:'iPadOS 26.7.5',p:'iPadOS 27.3.1'};
-function t(id,src){
- const rows=[];
- src.forEach(([chip,v,list])=>list.split('|').forEach(d=>rows.push([d,chip,V[v]])));
- const groups=[['A12 – A13','حتى 27.2.1',['A12','A12X','A12Z','A13']],['A14 – A18','حتى 27.2.1',['A14','A15','A16','A17 Pro','A18','A18 Pro']],['A19','غير مؤكد',['A19','A19 Pro']],['A20','مستبعد',['A20 Pro']],['شرائح M','حتى 27.2.1',['M1','M2','M3','M4','M5']]];
- const el=document.getElementById(id);el.className='';
- const old=rows.filter(r=>r[2].includes(' 18.')).map(r=>[...r,r[2]]);
- el.innerHTML=(old.length?`<h3>أجهزة توقفت عند iOS 18</h3><div class="tbl">${table(old,'',old[0][2])}</div>`:'')+groups.map(([name,status,chips])=>{
-  const g=rows.filter(r=>chips.includes(r[1])&&!r[2].includes(' 18.')).map(r=>[...r,status]);
-  if(!g.length)return'';
-  return `<h3>${name}: ${status}</h3><div class="tbl">${table(g,name,status)}</div>`;
- }).join('');
-}
-function table(rows,name,status){
- const heads=['الجهاز','المعالج','آخر تحديث','الجلبريك'];
- const foot=[[rows.length,'الأجهزة'],[[...new Set(rows.map(r=>r[1]))].length,'المعالجات'],['2026','التحديث'],[rows.length,status]];
- return heads.map((h,i)=>`<div class="col"><div class="top"></div><div class="tab"><b>${h}</b></div><div class="body">${rows.map(r=>`<div class="c"${i==3?' dir="rtl" style="direction:rtl"':''}>${r[i]}</div>`).join('')}</div><div class="foot"><strong>${foot[i][0]}</strong><span>${foot[i][1]}</span></div></div>`).join('');
-}
-t('ph',[
-['A13','n','iPhone 11|iPhone 11 Pro|iPhone 11 Pro Max|iPhone SE (2nd)'],
-['A14','n','iPhone 12 mini|iPhone 12|iPhone 12 Pro|iPhone 12 Pro Max'],
-['A15','n','iPhone 13 mini|iPhone 13|iPhone 13 Pro|iPhone 13 Pro Max|iPhone SE (3rd)|iPhone 14|iPhone 14 Plus'],
-['A16','n','iPhone 14 Pro|iPhone 14 Pro Max|iPhone 15|iPhone 15 Plus'],
-['A17 Pro','n','iPhone 15 Pro|iPhone 15 Pro Max'],
-['A18','n','iPhone 16|iPhone 16 Plus|iPhone 16e'],
-['A18 Pro','n','iPhone 16 Pro|iPhone 16 Pro Max'],
-['A19','n','iPhone 17|iPhone 17e'],
-['A19 Pro','n','iPhone Air|iPhone 17 Pro|iPhone 17 Pro Max'],
-['A20 Pro','n','iPhone 18 Pro|iPhone 18 Pro Max|iPhone Duo']]);
-t('pa',[
-['A12','o','iPad mini 5|iPad Air 3|iPad 8'],
-['A12X','o','iPad Pro 11″ (1st)|iPad Pro 12.9″ (3rd)'],
-['A12Z','p','iPad Pro 11″ (2nd)|iPad Pro 12.9″ (4th)'],
-['A13','p','iPad 9'],
-['A14','p','iPad Air 4|iPad 10'],
-['A15','p','iPad mini 6'],
-['A16','p','iPad 11'],
-['A17 Pro','p','iPad mini 7'],
-['A20 Pro','p','iPad mini 8']]);
-t('pm',[
-['M1','p','iPad Pro 11″ (3rd)|iPad Pro 12.9″ (5th)|iPad Air 5'],
-['M2','p','iPad Pro 11″ (4th)|iPad Pro 12.9″ (6th)|iPad Air 6 (11-inch)|iPad Air 6 (13-inch)'],
-['M3','p','iPad Air 7 (11-inch)|iPad Air 7 (13-inch)'],
-['M4','p','iPad Pro 11″ (M4)|iPad Pro 13″ (M4)|iPad Air 8 (11-inch)|iPad Air 8 (13-inch)'],
-['M5','p','iPad Pro 11″ (M5)|iPad Pro 13″ (M5)']]);
-</script>
+    <h2>جدول iPhone</h2>
+    <div id="ph"></div>
+
+    <h2>جدول iPad (شرائح A)</h2>
+    <div id="pa"></div>
+
+    <h2>جدول iPad (شرائح M)</h2>
+    <div id="pm"></div>
+
+    <p class="visitors">عدد الزوار: <strong id="visitorCount">…</strong></p>
+  </main>
+
+  <script>
+    /* ========== 1. البيانات ========== */
+    const VERSIONS = {
+      n: 'iOS 27.3.1',
+      o: 'iPadOS 26.7.5',
+      p: 'iPadOS 27.3.1'
+    };
+
+    // كل سطر: [المعالج، رمز الإصدار، الأجهزة مفصولة بـ |]
+    const IPHONES = [
+      ['A13', 'n', 'iPhone 11|iPhone 11 Pro|iPhone 11 Pro Max|iPhone SE (2nd)'],
+      ['A14', 'n', 'iPhone 12 mini|iPhone 12|iPhone 12 Pro|iPhone 12 Pro Max'],
+      ['A15', 'n', 'iPhone 13 mini|iPhone 13|iPhone 13 Pro|iPhone 13 Pro Max|iPhone SE (3rd)|iPhone 14|iPhone 14 Plus'],
+      ['A16', 'n', 'iPhone 14 Pro|iPhone 14 Pro Max|iPhone 15|iPhone 15 Plus'],
+      ['A17 Pro', 'n', 'iPhone 15 Pro|iPhone 15 Pro Max'],
+      ['A18', 'n', 'iPhone 16|iPhone 16 Plus|iPhone 16e'],
+      ['A18 Pro', 'n', 'iPhone 16 Pro|iPhone 16 Pro Max'],
+      ['A19', 'n', 'iPhone 17|iPhone 17e'],
+      ['A19 Pro', 'n', 'iPhone Air|iPhone 17 Pro|iPhone 17 Pro Max'],
+      ['A20 Pro', 'n', 'iPhone 18 Pro|iPhone 18 Pro Max|iPhone Duo']
+    ];
+
+    const IPADS_A = [
+      ['A12', 'o', 'iPad mini 5|iPad Air 3|iPad 8'],
+      ['A12X', 'o', 'iPad Pro 11″ (1st)|iPad Pro 12.9″ (3rd)'],
+      ['A12Z', 'p', 'iPad Pro 11″ (2nd)|iPad Pro 12.9″ (4th)'],
+      ['A13', 'p', 'iPad 9'],
+      ['A14', 'p', 'iPad Air 4|iPad 10'],
+      ['A15', 'p', 'iPad mini 6'],
+      ['A16', 'p', 'iPad 11'],
+      ['A17 Pro', 'p', 'iPad mini 7'],
+      ['A20 Pro', 'p', 'iPad mini 8']
+    ];
+
+    const IPADS_M = [
+      ['M1', 'p', 'iPad Pro 11″ (3rd)|iPad Pro 12.9″ (5th)|iPad Air 5'],
+      ['M2', 'p', 'iPad Pro 11″ (4th)|iPad Pro 12.9″ (6th)|iPad Air 6 (11-inch)|iPad Air 6 (13-inch)'],
+      ['M3', 'p', 'iPad Air 7 (11-inch)|iPad Air 7 (13-inch)'],
+      ['M4', 'p', 'iPad Pro 11″ (M4)|iPad Pro 13″ (M4)|iPad Air 8 (11-inch)|iPad Air 8 (13-inch)'],
+      ['M5', 'p', 'iPad Pro 11″ (M5)|iPad Pro 13″ (M5)']
+    ];
+
+    // مجموعات المعالجات وحالة الجلبريك
+    const GROUPS = [
+      { name: 'A12 – A13', status: 'حتى 27.2.1', chips: ['A12', 'A12X', 'A12Z', 'A13'] },
+      { name: 'A14 – A18', status: 'حتى 27.2.1', chips: ['A14', 'A15', 'A16', 'A17 Pro', 'A18', 'A18 Pro'] },
+      { name: 'A19',       status: 'غير مؤكد',   chips: ['A19', 'A19 Pro'] },
+      { name: 'A20',       status: 'مستبعد',     chips: ['A20 Pro'] },
+      { name: 'شرائح M',   status: 'حتى 27.2.1', chips: ['M1', 'M2', 'M3', 'M4', 'M5'] }
+    ];
+
+    const HEADERS = ['الجهاز', 'المعالج', 'آخر تحديث', 'الجلبريك'];
+
+    /* ========== 2. بناء الجداول ========== */
+    // يحوّل البيانات المختصرة إلى صف لكل جهاز
+    function toRows(source) {
+      return source.flatMap(([chip, versionKey, devices]) =>
+        devices.split('|').map(device => [device, chip, VERSIONS[versionKey]])
+      );
+    }
+
+    // يبني أعمدة جدول واحد
+    function buildColumns(rows, status) {
+      const chipCount = new Set(rows.map(row => row[1])).size;
+      const footers = [
+        [rows.length, 'الأجهزة'],
+        [chipCount, 'المعالجات'],
+        ['2026', 'التحديث'],
+        [rows.length, status]
+      ];
+
+      return HEADERS.map((header, i) => {
+        const direction = i === 3 ? ' dir="rtl" style="direction:rtl"' : '';
+        const cells = rows.map(row => `<div class="c"${direction}>${row[i]}</div>`).join('');
+        const [value, label] = footers[i];
+
+        return `
+          <div class="col">
+            <div class="top"></div>
+            <div class="tab"><b>${header}</b></div>
+            <div class="body">${cells}</div>
+            <div class="foot"><strong>${value}</strong><span>${label}</span></div>
+          </div>`;
+      }).join('');
+    }
+
+    function buildSection(title, rows, status) {
+      return `<h3>${title}</h3><div class="tbl">${buildColumns(rows, status)}</div>`;
+    }
+
+    function renderTable(containerId, source) {
+      const rows = toRows(source);
+      const isOld = row => row[2].includes(' 18.');
+      let html = '';
+
+      const oldRows = rows.filter(isOld).map(row => [...row, row[2]]);
+      if (oldRows.length) {
+        html += buildSection('أجهزة توقفت عند iOS 18', oldRows, oldRows[0][2]);
+      }
+
+      GROUPS.forEach(({ name, status, chips }) => {
+        const groupRows = rows
+          .filter(row => chips.includes(row[1]) && !isOld(row))
+          .map(row => [...row, status]);
+
+        if (groupRows.length) {
+          html += buildSection(`${name}: ${status}`, groupRows, status);
+        }
+      });
+
+      document.getElementById(containerId).innerHTML = html;
+    }
+
+    /* ========== 3. عداد الزوار ========== */
+    // العدد محفوظ على خادم خارجي فلا يتصفر، ويزيد 1 مع كل فتح للصفحة
+    const COUNTER_URL = 'https://abacus.jasoncameron.dev/hit/apple-jailbreak-list-mk7q2x/visits';
+
+    async function updateVisitorCount() {
+      const output = document.getElementById('visitorCount');
+      try {
+        const response = await fetch(COUNTER_URL, { cache: 'no-store' });
+        if (!response.ok) throw new Error(response.status);
+        const { value } = await response.json();
+        output.textContent = value.toLocaleString('en-US');
+      } catch (error) {
+        output.textContent = 'غير متاح حالياً';
+      }
+    }
+
+    /* ========== 4. التشغيل ========== */
+    renderTable('ph', IPHONES);
+    renderTable('pa', IPADS_A);
+    renderTable('pm', IPADS_M);
+    updateVisitorCount();
+  </script>
 </body>
 </html>
