@@ -180,7 +180,7 @@ const V={n:'iOS 27.3.1',o:'iPadOS 26.7.5',p:'iPadOS 27.3.1'};
 function t(id,src){
  const rows=[];
  src.forEach(([chip,v,list])=>list.split('|').forEach(d=>rows.push([d,chip,V[v]])));
- const groups=[['A12 – A13','حتى 27.2.1',['A12','A12X','A12Z','A13']],['A14 – A18','حتى 27.0.1',['A14','A15','A16','A17 Pro','A18','A18 Pro']],['A19','غير مؤكد',['A19','A19 Pro']],['A20','مستبعد',['A20 Pro']],['شرائح M','حتى 27.0.1',['M1','M2','M3','M4','M5']]];
+ const groups=[['A12 – A13','حتى 27.2.1',['A12','A12X','A12Z','A13']],['A14 – A18','حتى 27.2.1',['A14','A15','A16','A17 Pro','A18','A18 Pro']],['A19','غير مؤكد',['A19','A19 Pro']],['A20','مستبعد',['A20 Pro']],['شرائح M','حتى 27.2.1',['M1','M2','M3','M4','M5']]];
  const el=document.getElementById(id);el.className='';
  const old=rows.filter(r=>r[2].includes(' 18.')).map(r=>[...r,r[2]]);
  el.innerHTML=(old.length?`<h3>أجهزة توقفت عند iOS 18</h3><div class="tbl">${table(old,'',old[0][2])}</div>`:'')+groups.map(([name,status,chips])=>{
