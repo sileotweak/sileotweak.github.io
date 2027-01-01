@@ -206,9 +206,10 @@
 
   <script>
     // اكتب هنا الرمز الذي اخترته عند التسجيل في goatcounter.com
-    const CODE = "MYCODE";
+    // مثال: إذا كان عنوان لوحتك https://abc.goatcounter.com فاكتب "abc"
+    const CODE = "";
 
-    if (CODE !== "MYCODE") {
+    if (CODE) {
       const base = "https://" + CODE + ".goatcounter.com";
 
       // تسجيل الزيارة
@@ -220,9 +221,12 @@
 
       // عرض المجموع
       fetch(base + "/counter/TOTAL.json")
-        .then((response) => response.json())
+        .then((response) => {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          return response.json();
+        })
         .then((data) => { document.getElementById("visits").textContent = data.count; })
-        .catch(() => {});
+        .catch((error) => console.warn("تعذر تحميل العداد:", error));
     }
   </script>
 
