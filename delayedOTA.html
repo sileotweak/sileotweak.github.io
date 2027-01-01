@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>الترقية من iOS 18 إلى iOS 26</title>
+  <title>استخدام طريقةDelayed OTA للتحديث الى اصدارات أحدث</title>
   <style>
     /* ===== المتغيرات ===== */
     :root {
@@ -25,7 +25,7 @@
       font: 17px/1.8 -apple-system, BlinkMacSystemFont, Rubik, Tahoma, sans-serif;
     }
     bdi { direction: ltr; }
-    main { max-width: 760px; margin: auto; padding: 32px 16px 64px; }
+    main { max-width: 750px; margin: auto; padding: 32px 16px 64px; }
 
     /* ===== شريط التنقل ===== */
     nav {
@@ -42,8 +42,14 @@
     nav a:hover, nav a:focus { background: var(--blue); }
 
     /* ===== العنوان ===== */
-    h1 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.4; margin: 0 0 var(--gap); }
-    h1 small { display: block; font-size: .6em; color: var(--muted); }
+    h1 { font-size: clamp(2rem, 8vw, 3rem); 
+      line-height: 1.4; 
+      margin: 0 0 var(--gap); }
+    h1 small { display: block; 
+               font-size: .6em; 
+               display: flex;
+               justify-content: center;
+               color: var(--muted); }
 
     /* ===== البطاقات والخطوات ===== */
     .card {
@@ -54,14 +60,24 @@
       box-shadow: 0 14px 36px #1d1d1f12;
     }
     h2 { display: flex; align-items: center; gap: 12px; font-size: 1.4rem; margin: 0; }
-    h3 { font-size: 1.1rem; margin: 0 0 6px; color: var(--blue); }
-    p  { margin: 0; }
+
+    h3 { font-size: 1.2rem; margin: 0 0 6px; color: var(--blue); }
+
+    p  { margin: 0; 
+         font-size: 18px;
+         padding: 8px;
+         line-height: 1.5;
+         font-width: condensed;
+
+
+}
+
     .num {
       display: grid;
       place-items: center;
       width: 38px;
       height: 38px;
-      border-radius: 12px;
+      border-radius: 100%;
       background: var(--blue);
       color: #fff;
     }
@@ -73,8 +89,14 @@
     .link bdi { display: block; color: var(--blue); font-size: .85rem; }
 
     /* ===== مفتاح التبديل ===== */
-    .option { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding: 12px 16px; border-radius: 16px; background: var(--bg); }
-    .switch { position: relative; width: 50px; height: 30px; border-radius: 30px; background: var(--blue); direction: ltr; }
+    .option { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding: 15px 16px; border-radius: 16px; background: var(--bg); }
+  .switch { 
+           position: relative; 
+           width: 50px; 
+           height: 30px; 
+           border-radius: 30px;     
+           background: var(--blue);
+           direction: ltr; }
     .switch::after { content: ""; position: absolute; top: 2px; right: 2px; width: 26px; height: 26px; border-radius: 50%; background: #fff; }
 
     /* ===== الصور ===== */
@@ -87,31 +109,53 @@
 <body>
 
   <nav>
-    <a href="#step1">الإشراف</a>
-    <a href="#step2">البروفايل</a>
-    <a href="#step3">التحديث</a>
+    <a href="#step1">المتطلبات</a>
+    <a href="#step2">تفعيل الإشراف</a>
+    <a href="#step3">تثبيت البروفايل</a>
     <a href="#step4">النتيجة</a>
   </nav>
 
   <main>
 
-    <!-- العنوان -->
-    <h1>الترقية من iOS 18 إلى iOS 26<small>دون القفز إلى أحدث إصدار</small></h1>
 
-    <!-- الروابط -->
-    <section class="card">
-      <h2>الروابط</h2>
-      <a class="link" href="https://cowabun.ga" target="_blank" rel="noopener">أداة Cowabunga Lite<bdi>https://cowabun.ga</bdi></a>
-      <a class="link" href="https://dhinakg.github.io/delayed-otas.html" target="_blank" rel="noopener">ملفات التعريف Delayed OTA<bdi>https://dhinakg.github.io/delayed-otas.html</bdi></a>
+
+
+    <h1><small>شرح استخدام طريقة Delayed OTA للتحديث الى اصدارات أحدث</small></h1>
+
+    
+
+
+  <section class="card" id="step1" >
+      <h2><span class="num">1</span>المتطلبات:</h2>
+<h3>•جهاز حاسوب شخصي windows او mac.</h3>
+<h3>•تطبيق آيتونز لتعريف جهازك.</h3>
+<h3•كيبل USB.</h3>
+<h3>•اداة cowabunga lite.</h3>
+<h3>•ملف التعريف الخاص بـDelayedOTA.</h3>
+     
     </section>
+   
+  
 
-    <!-- الخطوة 1: تفعيل الإشراف -->
-    <section class="card" id="step1">
-      <h2><span class="num">1</span>تفعيل الإشراف</h2>
+
+
+
+
+
+    <section class="card" id="step2">
+      <h2><span class="num">2</span>تفعيل الإشراف</h2>
 
       <div class="task">
-        <h3>فتح الأداة</h3>
-        <p>وصّل الهاتف بالحاسوب، وافتح <bdi>Cowabunga Lite</bdi> وتأكد من ظهور جهازك.</p>
+      
+        <p>•قم بتحميل الاداة من Cowabunga lite من الموقع التالي.</p>
+
+<section class="card">
+     
+      <a class="link" href="https://cowabun.ga" target="_blank" rel="noopener">أداة Cowabunga Lite<bdi>https://cowabun.ga</bdi></a>
+
+    </section>
+<p>• قم بتنصيبها على جهازك لتظهر بالشكل التالي.</p>
+
         <figure>
           <img data-img="home" alt="الواجهة الرئيسية للأداة">
           <figcaption>الواجهة الرئيسية للأداة</figcaption>
@@ -119,22 +163,26 @@
       </div>
 
       <div class="task">
-        <h3>اختيار الإشراف</h3>
-        <p>من <bdi>Setup Options</bdi> فعّل الخيار التالي:</p>
+      
+        <p>•من خلال الواجهة الرئيسية في اليسار اختر <bdi>Setup Options</bdi> فعّل الخيار التالي:</p>
         <div class="option"><bdi>Enable Supervision</bdi><span class="switch"></span></div>
+<p>وكما يظهر في الصورة أدناه.</p>
         <figure>
+
           <img data-img="setup" alt="صفحة Setup Options">
           <figcaption>صفحة Setup Options</figcaption>
         </figure>
       </div>
 
+
       <div class="task">
-        <h3>تطبيق التغييرات</h3>
-        <p>اضغط <bdi>Apply Changes</bdi> فيدخل الهاتف وضع الإشراف مباشرة.</p>
+       
+        <p>•اضغط <bdi>Apply Changes</bdi> فيدخل الهاتف وضع الإشراف مباشرة.</p>
         <figure>
           <img data-img="apply" alt="ظهور كلمة Done بعد التطبيق">
           <figcaption>ظهور كلمة Done بعد التطبيق</figcaption>
         </figure>
+<p>•ستظهر رسالة الاشراف في الاعدادات كما هو واضح في لقطة الشاشة.</p>
         <figure class="phone">
           <img data-img="supervised" alt="رسالة الإشراف أعلى الإعدادات">
           <figcaption>رسالة الإشراف أعلى الإعدادات</figcaption>
@@ -143,13 +191,20 @@
 
     </section>
 
-    <!-- الخطوة 2: تثبيت ملف التعريف -->
-    <section class="card" id="step2">
-      <h2><span class="num">2</span>تثبيت ملف التعريف</h2>
+  
+
+
+
+
+    <section class="card" id="step3">
+      <h2><span class="num">3</span>تثبيت ملف التعريف</h2>
 
       <div class="task">
-        <h3>بروفايل التأجيل</h3>
-        <p>ثبّت <bdi>OTA Delay - 90 Days</bdi> من صفحة ملفات التعريف.</p>
+     
+        <p>•ثبت ملف التعريف ومن خلال الرابط التالي:</p>
+  <a class="link" href="https://dhinakg.github.io/delayed-otas.html" target="_blank" rel="noopener">ملفات التعريف Delayed OTA<bdi>https://dhinakg.github.io/delayed-otas.html</bdi></a>
+ <p>•بعد ذلك اعد تشغيل الجهاز</p>
+
         <figure class="phone">
           <img data-img="profile" alt="بروفايل التأجيل لمدة 90 يوماً">
           <figcaption>بروفايل التأجيل لمدة 90 يوماً</figcaption>
@@ -158,13 +213,17 @@
 
     </section>
 
-    <!-- الخطوة 3: تحميل التحديث -->
-    <section class="card" id="step3">
-      <h2><span class="num">3</span>تحميل التحديث</h2>
+   
+
+
+
+
+    <section class="card" id="step4">
+      <h2><span class="num">4</span>تحميل التحديث</h2>
 
       <div class="task">
-        <h3>بدء التحميل</h3>
-        <p>افتح <bdi>Settings &gt; General &gt; Software Update</bdi> وحمّل <bdi>iOS 26.7.1</bdi>.</p>
+        
+        <p>•افتح <bdi>Settings &gt; General &gt; Software Update</bdi> وحمّل <bdi>iOS 26.7.1</bdi>.</p>
         <figure class="phone">
           <img data-img="update" alt="تحميل iOS 26.7.1">
           <figcaption>تحميل iOS 26.7.1</figcaption>
@@ -172,30 +231,27 @@
       </div>
 
       <div class="task">
-        <h3>إعادة التشغيل</h3>
-        <p>بعد بدء التحميل يعيد الهاتف تشغيله لتثبيت التحديث.</p>
+
+        <p>•بعد اكتمال تنزيل ملف النظام سيطلب منك الجهاز تنصيب التحديث ومن ثم يعيد تشغيل نفسه لأكمال التنصيب</p>
         <figure class="phone">
           <img data-img="reboot" alt="الهاتف أثناء إعادة التشغيل">
           <figcaption>الهاتف أثناء إعادة التشغيل</figcaption>
         </figure>
       </div>
-
-    </section>
-
-    <!-- الخطوة 4: التحقق من النتيجة -->
-    <section class="card" id="step4">
-      <h2><span class="num">4</span>التحقق من النتيجة</h2>
-
-      <div class="task">
-        <h3>رقم الإصدار</h3>
-        <p>من <bdi>General &gt; About</bdi> يظهر الإصدار الجديد.</p>
+  <div class="task">
+     
+ 
         <figure class="phone">
           <img data-img="about" alt="iPhone 15 Pro Max على iOS 26.7.1">
-          <figcaption>iPhone 15 Pro Max على iOS 26.7.1</figcaption>
+          <figcaption>لقطة شاشة تبين التحديث</figcaption>
         </figure>
       </div>
 
     </section>
+
+ 
+
+  
 
   </main>
 
