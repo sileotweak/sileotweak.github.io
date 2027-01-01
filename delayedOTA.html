@@ -199,35 +199,27 @@
 
   </main>
 
-  <!-- عداد الزوار (GoatCounter) -->
+  <!-- عداد الزوار -->
   <footer style="text-align:center; padding:0 16px 40px; color:var(--muted)">
-    عدد زوار الموقع: <strong id="visits">—</strong>
+    عدد الزوار: <strong id="visitorCount">…</strong>
   </footer>
 
   <script>
-    // اكتب هنا الرمز الذي اخترته عند التسجيل في goatcounter.com
-    // مثال: إذا كان عنوان لوحتك https://abc.goatcounter.com فاكتب "abc"
-    const CODE = "https://sileotweak.github.io/delayedOTA";
+    const COUNTER_URL = 'https://abacus.jasoncameron.dev/hit/sileotweak-delayed-ota-k4p9/visits';
 
-    if (CODE) {
-      const base = "https://" + CODE + ".goatcounter.com";
-
-      // تسجيل الزيارة
-      const tracker = document.createElement("script");
-      tracker.async = true;
-      tracker.src = "https://gc.zgo.at/count.js";
-      tracker.dataset.goatcounter = base + "/count";
-      document.body.appendChild(tracker);
-
-      // عرض المجموع
-      fetch(base + "/counter/TOTAL.json")
-        .then((response) => {
-          if (!response.ok) throw new Error("HTTP " + response.status);
-          return response.json();
-        })
-        .then((data) => { document.getElementById("visits").textContent = data.count; })
-        .catch((error) => console.warn("تعذر تحميل العداد:", error));
+    async function updateVisitorCount() {
+      const output = document.getElementById('visitorCount');
+      try {
+        const response = await fetch(COUNTER_URL, { cache: 'no-store' });
+        if (!response.ok) throw new Error(response.status);
+        const { value } = await response.json();
+        output.textContent = value.toLocaleString('en-US');
+      } catch (error) {
+        output.textContent = 'غير متاح حالياً';
+      }
     }
+
+    updateVisitorCount();
   </script>
 
   <!-- بيانات الصور: معزولة هنا حتى يبقى الكود أعلاه نظيفاً -->
